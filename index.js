@@ -1,12 +1,25 @@
 
-
- const express =  require("express")
- const app = express()
+const express =  require("express")
+const app = express()
+const port = 3000
 
 app.get("/", (req, res) => {
     res.send("Hello!")
 })
 
- app.listen(3000, () => {
-    console.log("App Listing on Port 3000")
+app.get("/about", (req, res) => {
+    res.send("About Page")
+})
+
+app.get("/contact", (req, res) => {
+    res.send("Contact Page")
+})
+
+// Home Page Task
+app.get("/home", (req, res) => {
+    res.send("Home Page")
+})
+
+ app.listen(port, () => {
+    console.log(`App Listing on Port ${port}`)
  })
