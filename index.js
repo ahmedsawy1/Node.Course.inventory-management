@@ -21,14 +21,22 @@ const bookSchema = mongoose.Schema({
 BookModel = mongoose.model("Book", bookSchema)
 
 
- app.listen(port, () => {
-    console.log(`App Listing on Port ${port}`)
- })
-
 app.post("/books", async(req, res)=> {
     const newBook = await BookModel.create(req.body)
     res.status(201).json(newBook)
 })
+
+app.get("/books", async(req, res) => {
+    const bookList = await BookModel.find()
+    res.status(200).send(bookList)
+})
+
+
+ app.listen(port, () => {
+    console.log(`App Listing on Port ${port}`)
+ })
+
+
 
  const connectionString = process.env.CONNECT_STRING
 
