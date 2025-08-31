@@ -5,27 +5,30 @@ const port = 3000
 const mongoose = require("mongoose")
 require("dotenv").config()
 
-app.get("/", (req, res) => {
-    res.send("Hello!")
+app.use(express.json())
+
+const bookSchema = mongoose.Schema({
+    bookName: {
+        type: String,
+        required: true
+    },
+    countInStock: {
+        type: Number,
+        required: true
+    }
 })
 
-app.get("/about", (req, res) => {
-    res.send("About Page")
-})
+BookModel = mongoose.model("Book", bookSchema)
 
-app.get("/contact", (req, res) => {
-    res.send("Contact Page")
-})
-
-// Home Page Task
-app.get("/home", (req, res) => {
-    res.send("Home Page")
-})
 
  app.listen(port, () => {
     console.log(`App Listing on Port ${port}`)
  })
 
+app.post("/books", async(req, res)=> {
+    const newBook = await BookModel.create(req.body)
+    res.status(201).json(newBook)
+})
 
  const connectionString = process.env.CONNECT_STRING
 
