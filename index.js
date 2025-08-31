@@ -3,6 +3,7 @@ const express =  require("express")
 const app = express()
 const port = 3000
 const mongoose = require("mongoose")
+require("dotenv").config()
 
 app.get("/", (req, res) => {
     res.send("Hello!")
@@ -26,8 +27,7 @@ app.get("/home", (req, res) => {
  })
 
 
- const connectionString = "mongodb+srv://apps762022_db_user:8J1nnqEhrGXbDt3Y@inventory-management-sy.2qqq5td.mongodb.net/?retryWrites=true&w=majority&appName=Inventory-Management-System"
-
+ const connectionString = process.env.CONNECT_STRING
 
  mongoose
     .connect(connectionString)
