@@ -3,49 +3,11 @@ const app = express();
 const port = 3000;
 const mongoose = require("mongoose");
 require("dotenv").config();
+const bookRouter = require("./routes/books.routes")
 
 app.use(express.json());
+app.use("/books", bookRouter)
 
-const bookSchema = mongoose.Schema({
-  bookName: {
-    type: String,
-    required: true,
-  },
-  countInStock: {
-    type: Number,
-    required: true,
-  },
-});
-
-BookModel = mongoose.model("Book", bookSchema);
-
-app.post("/books", async (req, res) => {
-  try {
-    const newBook = await BookModel.create(req.body);
-    res.status(201).json(newBook);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-app.get("/books", async (req, res) => {
-  try {
-    const bookList = await BookModel.find();
-    res.status(200).send(bookList);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-app.get("/books/:id", async(req, res) => {
-  try{
-    const { id } = req.params
-    const book = await BookModel.findById(id)
-    res.status(200).json(book)
-  } catch(error) {
-    res.status(400).json({ message: error.message });
-  }
-})
 
 app.listen(port, () => {
   console.log(`App Listing on Port ${port}`);
