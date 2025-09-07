@@ -3,11 +3,10 @@ const app = express();
 const port = 3000;
 const mongoose = require("mongoose");
 require("dotenv").config();
-const bookRouter = require("./routes/books.routes")
+const bookRouter = require("./routes/books.routes");
 
 app.use(express.json());
-app.use("/books", bookRouter)
-
+app.use("/books", bookRouter);
 
 app.listen(port, () => {
   console.log(`App Listing on Port ${port}`);
