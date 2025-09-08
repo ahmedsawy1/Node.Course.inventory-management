@@ -1,3 +1,5 @@
 {
-    "testing":"Testing..."
+    "bookNotFound" : "Book Not Found",
+    "bookDeletedSuccessfully" : "Book Deleted Successfully",
+    "bookUpdatedSuccessfully" : "Book Updated Successfully"
 }

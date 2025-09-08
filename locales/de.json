@@ -1,3 +1,5 @@
 {
-    "testing":"Testen..."
+  "bookNotFound": "Buch nicht gefunden",
+  "bookDeletedSuccessfully": "Buch erfolgreich gelöscht",
+  "bookUpdatedSuccessfully": "Buch erfolgreich aktualisiert"
 }

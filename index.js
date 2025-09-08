@@ -25,9 +25,6 @@ app.use(middleware.handle(i18next));
 app.use(express.json());
 app.use("/books", bookRouter);
 
-app.get("/testing", async(req, res) => {
-  res.send(req.t("testing"))
-})  
 
 app.listen(port, () => {
   console.log(`App Listing on Port ${port}`);

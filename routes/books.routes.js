@@ -6,7 +6,7 @@ const {
   updateBookValidation,
   idValidation,
 } = require("../validators/book.validator");
-const { param } = require("express-validator");
+
 
 const router = express.Router();
 
@@ -40,7 +40,7 @@ router.get("/:id", idValidation, handleValidationErrors, async (req, res) => {
     const book = await BookModel.findById(id);
 
     if (!book) {
-      return res.status(404).json({ message: "Book Not Found" });
+      return res.status(404).json({ message: req.t("bookNotFound") });
     }
 
     res.status(200).json(book);
@@ -59,10 +59,10 @@ router.delete(
       const deletedBook = await BookModel.findByIdAndDelete(id);
 
       if (!deletedBook) {
-        return res.status(404).json({ message: "Book Not Found" });
+        return res.status(404).json({ message: req.t("bookNotFound") });
       }
 
-      res.status(200).json({ message: "Book Deleted Successfully" });
+      res.status(200).json({ message: req.t("bookDeletedSuccessfully") });
     } catch (error) {
       res.status(400).json({ message: error.message });
     }
@@ -82,12 +82,12 @@ router.put(
       });
 
       if (!updatedBook) {
-        return res.status(404).json({ message: "Book Not Found" });
+        return res.status(404).json({ message: req.t("bookNotFound") });
       }
 
       res
         .status(200)
-        .json({ message: "Book Updated Successfully", updatedBook });
+        .json({ message: req.t("bookUpdatedSuccessfully") , updatedBook });
     } catch (error) {
       res.status(400).json({ message: error.message });
     }
