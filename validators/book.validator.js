@@ -3,46 +3,52 @@ const { body, validationResult, param } = require("express-validator");
 const createBookValidation = [
   body("bookName")
     .notEmpty()
-    .withMessage("Book name is required.")
+    .withMessage((value, { req }) => req.t("bookNameRequired"))
     .isLength({ min: 5, max: 100 })
-    .withMessage("Book name must be between 5 and 100 characters."),
+    .withMessage((value, { req }) => req.t("bookNameLengthValidation")),
+
   body("price")
     .notEmpty()
-    .withMessage("Price is required.")
+    .withMessage((value, { req }) => req.t("priceRequired"))
     .isFloat({ min: 1, max: 1000 })
-    .withMessage("Price must be between 1 and 1000$"),
+    .withMessage((value, { req }) => req.t("priceRangeValidation")),
+
   body("countInStock")
     .notEmpty()
-    .withMessage("Stock count is required.")
+    .withMessage((value, { req }) => req.t("stockRequired"))
     .isInt({ min: 1, max: 255 })
-    .withMessage("Stock count must be between 1 and 255."),
+    .withMessage((value, { req }) => req.t("stockRangeValidation")),
+
   body("image")
     .notEmpty()
-    .withMessage("Image URL is required")
+    .withMessage((value, { req }) => req.t("imageRequired"))
     .isURL()
-    .withMessage("Image must be a valid URL"),
+    .withMessage((value, { req }) => req.t("imageInvalidUrl")),
 ];
 
 const updateBookValidation = [
   body("bookName")
     .optional()
     .isLength({ min: 5, max: 100 })
-    .withMessage("Book name must be between 5 and 100 characters."),
+    .withMessage((value, { req }) => req.t("bookNameLengthValidation")),
   body("price")
     .optional()
     .isFloat({ min: 1, max: 1000 })
-    .withMessage("Price must be between 1 and 1000$"),
+    .withMessage((value, { req }) => req.t("priceRangeValidation")),
   body("countInStock")
     .optional()
     .isInt({ min: 1, max: 255 })
-    .withMessage("Stock count must be between 1 and 255."),
-  body("image").optional().isURL().withMessage("Image must be a valid URL"),
+    .withMessage((value, { req }) => req.t("stockRangeValidation")),
+  body("image")
+    .optional()
+    .isURL()
+    .withMessage((value, { req }) => req.t("imageInvalidUrl")),
 ];
 
 const idValidation = [
   param("id")
     .isMongoId()
-    .withMessage("Book ID must be a valid MongoDB ObjectId"),
+    .withMessage((value, { req }) => req.t("bookIDValidation")),
 ];
 
 const handleValidationErrors = (req, res, next) => {
